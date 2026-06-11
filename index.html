@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treat Eater - Upgraded Snake Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <img src="icons/icon.png" class="menu-icon" alt="Treat Eater Icon">
+        <div class="logo">Treat Eater</div>
+        <h1>Welcome to Treat Eater</h1>
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" maxlength="60" placeholder="Enter your username">
+        </div>
+        <div class="form-group">
+            <label for="age">Age:</label>
+            <input type="number" id="age" min="1" max="999" step="1" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="Enter your age">
+        </div>
+        <button id="login-btn">Start Game</button>
+    </div>
+    <!-- Main Menu Screen -->
+    <div id="main-menu-screen" class="screen">
+        <img src="icons/icon.png" class="menu-icon" alt="Treat Eater Icon">
+        <div class="logo">Treat Eater</div>
+        <h1>Main Menu</h1>
+        <div class="menu-container">
+            <button id="new-game-btn">New Game</button>
+            <button id="continue-btn" disabled>Continue</button>
+            <button id="save-menu-btn">Save</button>
+            <div id="save-submenu" class="submenu">
+                <button id="save-game-btn">Save The Game</button>
+                <button id="saved-games-btn">Saved Games</button>
+                <button id="auto-save-btn">Turn On Auto Save</button>
+            </div>
+            <button id="high-score-btn">High Score</button>
+            <button id="edit-btn">Edit (Customization)</button>
+            <button id="help-btn">Help</button>
+        </div>
+    </div>
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <h2>Treat Eater</h2>
+            <div class="game-info">
+                <div>Score: <span id="score">0</span></div>
+                <div>Speed: <span id="speed-level">1</span></div>
+                <div>Small Treats Eaten: <span id="small-treats">0</span></div>
+            </div>
+            <div id="game-board"></div>
+            <div class="game-controls">
+                <button id="pause-btn">Pause</button>
+                <button id="menu-btn">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+    <!-- Saved Games Modal -->
+    <div id="saved-games-modal" class="modal">
+        <div class="modal-content">
+            <h2>Saved Games</h2>
+            <div id="saved-games-list" class="saved-games-list">
+                <!-- Saved games will be listed here -->
+            </div>
+            <button id="close-saved-games">Close</button>
+        </div>
+    </div>
+
+    <!-- Saved Game Action Modal -->
+    <div id="saved-game-action-modal" class="modal">
+        <div class="modal-content">
+            <h2>Saved Game Action</h2>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                <button id="play-saved-game-btn" style="width: 100%; padding: 20px; font-size: 1.5rem; background-color: rgba(102, 252, 241, 0.2); border-color: var(--neon-blue);">Play</button>
+                <button id="delete-saved-game-btn" style="width: 60%; padding: 10px; font-size: 0.9rem; background-color: rgba(255, 0, 85, 0.2); border-color: #ff0055; color: #ff0055;">Delete</button>
+                <button id="close-saved-game-action" style="margin-top: 10px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <!-- High Score Modal -->
+    <div id="high-score-modal" class="modal">
+        <div class="modal-content">
+            <h2>High Scores</h2>
+            <div id="high-scores-list" class="high-scores-list">
+                <!-- High scores will be listed here -->
+            </div>
+            <button id="close-high-scores">Close</button>
+        </div>
+    </div>
+    <!-- Customization Modal -->
+    <div id="customization-modal" class="modal">
+        <div class="modal-content">
+            <h2>Customization</h2>
+            <h3>Game Theme</h3>
+            <div class="shape-options" id="game-theme-options">
+                <div class="shape-option selected" data-theme="glass">Glassmorphism</div>
+                <div class="shape-option" data-theme="solid">Solid/Classic</div>
+                <div class="shape-option" data-theme="metallic">Metallic</div>
+                <div class="shape-option" data-theme="neon">Neon/Cyberpunk</div>
+            </div>
+            <h3>Head Shape</h3>
+            <div class="shape-options" id="head-shape-options">
+                <div class="shape-option selected" data-shape="square">Square</div>
+                <div class="shape-option" data-shape="circle">Circle</div>
+                <div class="shape-option" data-shape="rounded">Rounded</div>
+                <div class="shape-option" data-shape="arrow">Arrow</div>
+            </div>
+            <h3>Body Shape</h3>
+            <div class="shape-options" id="body-shape-options">
+                <div class="shape-option selected" data-shape="square">Square</div>
+                <div class="shape-option" data-shape="circle">Circle</div>
+                <div class="shape-option" data-shape="rounded">Rounded</div>
+            </div>
+            <h3>Background Color</h3>
+            <div class="color-options" id="bg-color-options">
+                <div class="color-option" style="background-color: #ff0000;" data-color="#ff0000"></div>
+                <div class="color-option" style="background-color: #ff7f00;" data-color="#ff7f00"></div>
+                <div class="color-option" style="background-color: #ffff00;" data-color="#ffff00"></div>
+                <div class="color-option" style="background-color: #00ff00;" data-color="#00ff00"></div>
+                <div class="color-option" style="background-color: #0000ff;" data-color="#0000ff"></div>
+                <div class="color-option" style="background-color: #4b0082;" data-color="#4b0082"></div>
+                <div class="color-option" style="background-color: #8b00ff;" data-color="#8b00ff"></div>
+                <div class="color-option selected" style="background-color: #000000;" data-color="#000000"></div>
+                <div class="color-option" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                <div class="color-option" style="background-color: #808080;" data-color="#808080"></div>
+            </div>
+            <h3>Snake Head Color</h3>
+            <div class="color-options" id="snake-head-options">
+                <div class="color-option selected" style="background-color: #ff0000;" data-color="#ff0000"></div>
+                <div class="color-option" style="background-color: #ff7f00;" data-color="#ff7f00"></div>
+                <div class="color-option" style="background-color: #ffff00;" data-color="#ffff00"></div>
+                <div class="color-option" style="background-color: #00ff00;" data-color="#00ff00"></div>
+                <div class="color-option" style="background-color: #0000ff;" data-color="#0000ff"></div>
+                <div class="color-option" style="background-color: #4b0082;" data-color="#4b0082"></div>
+                <div class="color-option" style="background-color: #8b00ff;" data-color="#8b00ff"></div>
+                <div class="color-option" style="background-color: #000000;" data-color="#000000"></div>
+                <div class="color-option" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                <div class="color-option" style="background-color: #808080;" data-color="#808080"></div>
+            </div>
+            <h3>Snake Body Color</h3>
+            <div class="color-options" id="snake-body-options">
+                <div class="color-option selected" style="background-color: #000000;" data-color="#000000"></div>
+                <div class="color-option" style="background-color: #ff0000;" data-color="#ff0000"></div>
+                <div class="color-option" style="background-color: #ff7f00;" data-color="#ff7f00"></div>
+                <div class="color-option" style="background-color: #ffff00;" data-color="#ffff00"></div>
+                <div class="color-option" style="background-color: #00ff00;" data-color="#00ff00"></div>
+                <div class="color-option" style="background-color: #0000ff;" data-color="#0000ff"></div>
+                <div class="color-option" style="background-color: #4b0082;" data-color="#4b0082"></div>
+                <div class="color-option" style="background-color: #8b00ff;" data-color="#8b00ff"></div>
+                <div class="color-option" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                <div class="color-option" style="background-color: #808080;" data-color="#808080"></div>
+            </div>
+            <h3>Small Treat Color</h3>
+            <div class="color-options" id="small-treat-options">
+                <div class="color-option selected" style="background-color: #ff0000;" data-color="#ff0000"></div>
+                <div class="color-option" style="background-color: #ff7f00;" data-color="#ff7f00"></div>
+                <div class="color-option" style="background-color: #ffff00;" data-color="#ffff00"></div>
+                <div class="color-option" style="background-color: #00ff00;" data-color="#00ff00"></div>
+                <div class="color-option" style="background-color: #0000ff;" data-color="#0000ff"></div>
+                <div class="color-option" style="background-color: #4b0082;" data-color="#4b0082"></div>
+                <div class="color-option" style="background-color: #8b00ff;" data-color="#8b00ff"></div>
+            </div>
+            <h3>Big Treat Color</h3>
+            <div class="color-options" id="big-treat-options">
+                <div class="color-option" style="background-color: #ffd700;" data-color="#ffd700"></div>
+                <div class="color-option selected" style="background-color: #c0c0c0;" data-color="#c0c0c0"></div>
+                <div class="color-option" style="background-color: #e5e4e2;" data-color="#e5e4e2"></div>
+            </div>
+            <button id="apply-customization">Apply Changes</button>
+            <button id="close-customization">Close</button>
+        </div>
+    </div>
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <h2>Game Help</h2>
+            <div class="help-content">
+                <div class="help-section">
+                    <h3>How to Play</h3>
+                    <p>Use the arrow keys to control the snake. Eat the small red treats to grow and earn points. After eating 10 small treats, a big silver treat will appear for 5 seconds. Eat it for bonus points!</p>
+                </div>
+                <div class="help-section">
+                    <h3>Scoring</h3>
+                    <p>Small treats: 5 points and +1 block to snake length</p>
+                    <p>Big treats: 10 points and +2 blocks to snake length</p>
+                </div>
+                <div class="help-section">
+                    <h3>Speed Levels</h3>
+                    <p>The snake speeds up as your score increases:</p>
+                    <p>Level 1 (0-15 points): 2 blocks per second</p>
+                    <p>Level 2 (16-255 points): 4 blocks per second</p>
+                    <p>Level 3 (256+ points): 8 blocks per second (max)</p>
+                </div>
+                <div class="help-section">
+                    <h3>Saving Games</h3>
+                    <p>You can save your game progress manually or enable auto-save. A maximum of 10 saved games are stored.</p>
+                </div>
+                <div class="help-section">
+                    <h3>Winning Conditions</h3>
+                    <p>If you fill the entire board with your snake, you win! For a perfect game (not missing any big treats), you'll get a special reward.</p>
+                </div>
+            </div>
+            <button id="close-help">Close</button>
+        </div>
+    </div>
+    <!-- Win Animation -->
+    <div id="win-animation" class="win-animation">
+        <div class="crown">👑</div>
+        <h1 id="win-message">Player Wins!</h1>
+        <h2 id="player-name-win"></h2>
+        <button id="continue-after-win">Continue to Menu</button>
+    </div>
+    <!-- Mythical Snake Animation -->
+    <div id="mythical-animation" class="win-animation">
+        <div class="mythical-snake">🐉 MYTHICAL SNAKE 🐉</div>
+        <h1 id="mythical-message">Player Has Become The Mythical Snake!</h1>
+        <h2 id="player-name-mythical"></h2>
+        <div class="snake-bowing">🐍 🙇 🐍 🙇 🐍</div>
+        <button id="continue-after-mythical">Continue to Menu</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
